@@ -55,8 +55,7 @@ export const getName = (num: number, counts: Map<string, number>, replacementCha
   const { length } = replacementChars;
   do {
     name = replacementChars[num % length] + name;
-    // eslint-disable-next-line no-bitwise
-    num = ~~(num / length) - 1;
+    num = Math.trunc(num / length) - 1;
   } while (num >= 0);
 
   if (counts.has(name)) name = `${name}_`;
