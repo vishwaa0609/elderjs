@@ -107,7 +107,8 @@ class Elder {
     this.perf.start('startup');
 
     // plugins are run first as they have routes, hooks, and shortcodes.
-    plugins(this).then(async ({ pluginRoutes, pluginHooks, pluginShortcodes }) => {
+    plugins(this)
+      .then(async ({ pluginRoutes, pluginHooks, pluginShortcodes }) => {
       this.perf.start('startup.validations');
       /**
        * Finalize Routes
@@ -244,7 +245,8 @@ class Elder {
         settings: this.settings,
       });
 
-      this.runHook('customizeHooks', this).then(async () => {
+      this.runHook('customizeHooks', this)
+        .then(async () => {
         // we now have any customizations to the hookInterface.
         // we need to rebuild runHook with these customizations.
         this.runHook = prepareRunHook({
