@@ -5,7 +5,9 @@ export const isPrimitive = (thing: any) => Object(thing) !== thing;
 
 export const getType = (thing: any) => Object.prototype.toString.call(thing).slice(8, -1);
 
-const objectProtoOwnPropertyNames = Object.getOwnPropertyNames(Object.prototype).sort().join('\0');
+const objectProtoOwnPropertyNames = Object.getOwnPropertyNames(Object.prototype)
+  .sort((a, b) => a.localeCompare(b))
+  .join('\0');
 
 export const walkAndCount = (thing, counts: Map<string, number>) => {
   if (typeof thing === 'function') {
@@ -33,7 +35,9 @@ export const walkAndCount = (thing, counts: Map<string, number>) => {
       if (
         proto !== Object.prototype &&
         proto !== null &&
-        Object.getOwnPropertyNames(proto).sort().join('\0') !== objectProtoOwnPropertyNames
+        Object.getOwnPropertyNames(proto)
+          .sort((a, b) => a.localeCompare(b))
+          .join('\0') !== objectProtoOwnPropertyNames
       ) {
         throw new Error(`Cannot stringify objects with augmented prototypes`);
       }
