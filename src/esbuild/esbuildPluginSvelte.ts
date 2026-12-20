@@ -14,7 +14,7 @@ import { resolveFn, minifyCss, transformFn, loadCss } from '../rollup/rollupPlug
 import { SettingsOptions } from '..';
 
 function md5(string) {
-  return crypto.createHash('md5').update(string).digest('hex');
+  return crypto.createHash('sha256', { outputLength: 16 }).update(string).digest('hex');
 }
 
 /**
