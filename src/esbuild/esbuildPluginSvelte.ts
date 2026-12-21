@@ -173,7 +173,7 @@ function esbuildPluginSvelte({ type, svelteConfig, elderConfig, sveltePackages =
 
             const svelteCss = resolve(elderConfig.$$internal.distElder, `.${sep}assets${sep}svelte-${hash}.css`);
 
-            if (process.env.NODE_ENV !== 'production' || process.env.NODE_ENV !== 'production') {
+            if (process.env.NODE_ENV !== 'production') {
               const sourceMapFileRel = `/${relative(
                 elderConfig.distDir,
                 resolve(elderConfig.$$internal.distElder, `${svelteCss}.map`),
