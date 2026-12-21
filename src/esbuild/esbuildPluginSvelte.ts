@@ -13,8 +13,8 @@ import { PreprocessorGroup } from 'svelte/types/compiler/preprocess/types';
 import { resolveFn, minifyCss, transformFn, loadCss } from '../rollup/rollupPlugin';
 import { SettingsOptions } from '..';
 
-function md5(string) {
-  return crypto.createHash('md5').update(string).digest('hex');
+export function md5(string: string) {
+  return crypto.createHash('sha256').update(string).digest('hex');
 }
 
 /**
