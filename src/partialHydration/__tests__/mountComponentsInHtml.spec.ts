@@ -455,10 +455,11 @@ describe('#mountComponentsInHtml', () => {
     const mountComponentsInHtml = require('../mountComponentsInHtml');
     const comp =
       '<p><div class="ejs-component" data-ejs-component="Sicker" data-ejs-props="{ &quot;a&quot;: &quot;b&quot; }" data-ejs-options="{ &quot;loading&quot;: &quot;lazy&quot; }"></div></p>\n';
-    mountComponentsInHtml.default({
+    const hydrated = mountComponentsInHtml.default({
       page,
       html: comp.repeat(1000),
       hydrateOptions: undefined,
     });
+    expect(hydrated.length).toBeGreaterThan(0);
   });
 });
