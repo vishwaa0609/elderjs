@@ -106,9 +106,13 @@ class Elder {
 
     this.perf.start('startup');
 
+    this.initPlugins();
+  }
+
+  async initPlugins() {
     // plugins are run first as they have routes, hooks, and shortcodes.
-    plugins(this).then(async ({ pluginRoutes, pluginHooks, pluginShortcodes }) => {
-      this.perf.start('startup.validations');
+    const { pluginRoutes, pluginHooks, pluginShortcodes } = await plugins(this);
+    this.perf.start('startup.validations');
       /**
        * Finalize Routes
        * Add in user routes
@@ -363,8 +367,7 @@ class Elder {
         }
 
         this.markBootstrapComplete(this);
-      });
-    });
+      }
   }
 
   bootstrap() {
